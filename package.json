@@ -1,6 +1,6 @@
 {
   "name": "duopod-cell-pro",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Browser digital twin of a DuoPod transfer cell with rigid-body dynamics, motor sizing, vacuum model, PLC I/O list and what-if sweeps",
   "license": "MIT",

@@ -5,7 +5,31 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/sergiudanstan/duopod-cell-pro/badge)](https://scorecard.dev/viewer/?uri=github.com/sergiudanstan/duopod-cell-pro)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Live:** https://sergiudanstan.github.io/duopod-cell-pro/
+**[Launch the Pro digital twin](https://sergiudanstan.github.io/duopod-cell-pro/)** · [Release history](https://github.com/sergiudanstan/duopod-cell-pro/releases) · [Physics counterpart](https://github.com/sergiudanstan/duopod-cell-mujoco)
+
+> Educational engineering simulation. Results are modeled estimates; the displayed safety devices, interlocks, motor sizing and generated Structured Text are not a validated physical control or safety specification. Do not deploy the example ST to machinery without qualified engineering review and independent validation.
+
+## Model overview
+
+```mermaid
+flowchart LR
+  A[Conveyor and carton model] --> B[Scheduled transfer simulation]
+  B --> C[Virtual robot and gripper]
+  B --> D[Charts and HMI]
+  C --> E[Sizing reports]
+```
+
+The Pro variant extends the base browser twin with model-based engineering reports and the linked physics project. Assumptions and limitations are part of interpreting the results.
+
+## Quick start
+
+Serve a downloaded release from its root:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/` in a WebGL-capable browser. The public model uses procedural geometry.
 
 This is the pro version of [duopod-cell](https://sergiudanstan.github.io/duopod-cell/). A ceiling-mounted 2-axis parallel robot moves 3 kg cartons from an infeed belt to the belt beside it. The robot is modelled on the Autonox DuoPod RVS2-1000-3kg, A_00913.
 
@@ -47,7 +71,7 @@ node tools/build.mjs           # concatenate src/ into index.html
 node tests/run.mjs             # kinematics, range, cartons, clearances, dynamics, motor, vacuum, smart cycle, optimizer, what-if sweep
 node tests/run.mjs --perturb   # escapement released on vacuum OK: must fail (exit 1)
 node tools/shots.mjs           # stills, console errors, fps, CAD-vs-logic check
-node tools/record.mjs          # ~/Downloads/duopod_cell_pro/duopod_cell_pro.mp4
+node tools/record.mjs          # optional local recording
 uv run --python 3.13 --with trimesh --with numpy --with scipy python -I tools/cad/mass.py _cad/duopod.glb   # mass properties (local CAD)
 ```
 
@@ -57,4 +81,4 @@ Autonox, DuoPod and Beckhoff are trademarks of their owners.
 
 ## Development
 
-`index.html` is generated from `src/`; CI fails if the committed copy differs from a fresh `node tools/build.mjs`. `npm ci && npm test` runs the logic tests and the headless smoke test (needs Google Chrome). See [CONTRIBUTING.md](CONTRIBUTING.md) for branches and releases, [SECURITY.md](SECURITY.md) for reporting vulnerabilities, and [CHANGELOG.md](CHANGELOG.md) for history.
+`index.html` is generated from `src/`; CI fails if the committed copy differs from a fresh `node tools/build.mjs`. `npm ci --ignore-scripts && npm test` runs the logic tests and the headless smoke test (needs Google Chrome). See [CONTRIBUTING.md](CONTRIBUTING.md) for branches and releases, [SECURITY.md](SECURITY.md) for reporting vulnerabilities, and [CHANGELOG.md](CHANGELOG.md) for history.
